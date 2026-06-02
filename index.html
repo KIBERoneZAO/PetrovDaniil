@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Летняя Открытка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #20b2aa, #4682b4);
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><text y="28" font-size="28"></text></svg>') 16 16, auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 4rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073; }
+            to { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 20px #fff, 0 0 30px #ff4da6, 0 0 40px #ff4da6, 0 0 70px #ff4da6; }
+        }
+
+        .main-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .icon {
+            font-size: 5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .flower { animation-delay: 0s; }
+        .sun { animation-delay: 1s; }
+        .bear { animation-delay: 2s; }
+
+        .secret-button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .secret-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .secret-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+
+        .secret-button:hover::before {
+            left: 100%;
+        }
+
+        .greeting-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transform: translateY(0);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .card h3 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .card p {
+            color: #7f8c8d;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .congratulation-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .congratulation-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 600px;
+            margin: 20px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .congratulation-content h2 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .congratulation-content p {
+            color: #7f8c8d;
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .close-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+
+        .falling-item {
+            position: fixed;
+            font-size: 2rem;
+            animation: fall linear forwards;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: gold;
+            border-radius: 50%;
+            animation: sparkle 1s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .icon {
+                font-size: 3rem;
+            }
+            
+            .greeting-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>☀️ ЛЕТО ☀️</h1>
+        </div>
+
+        <div class="main-content">
+            <div class="icon flower">🌸</div>
+            <div class="icon sun">☀️</div>
+            <div class="icon bear"></div>
+        </div>
+
+        <div style="text-align: center;">
+            <button class="secret-button" onclick="showCongratulation()">
+                🎉 СЕКРЕТНАЯ КНОПКА 🎉
+            </button>
+        </div>
+
+        <div class="greeting-cards">
+            <div class="card">
+                <div class="card-icon">‍🦰</div>
+                <h3>Маме</h3>
+                <p>Дорогая мамочка! Ты самый лучший человек в моей жизни. Твоя любовь согревает меня каждый день, как летнее солнце. Спасибо за твою бесконечную поддержку и понимание!</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👨‍💼</div>
+                <h3>Папе</h3>
+                <p>Любимый папа! Ты мой герой и пример во всем. Твоя сила, мудрость и доброта вдохновляют меня быть лучше. Спасибо за то, что всегда рядом!</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👧</div>
+                <h3>Сестре</h3>
+                <p>Моя дорогая сестренка! Ты моя лучшая подруга и самый верный товарищ. Вместе мы можем всё! Спасибо за твою веселость и поддержку!</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="congratulation-modal" id="modal">
+        <div class="congratulation-content">
+            <h2> Поздравляем! 🎊</h2>
+            <p>Вы нашли секретную кнопку! Пусть это лето принесет вам много радости, счастья и незабываемых моментов! Желаю теплых дней, прохладных вечеров и самых лучших воспоминаний!</p>
+            <button class="close-btn" onclick="closeModal()">Закрыть ✨</button>
+        </div>
+    </div>
+
+    <script>
+        function showCongratulation() {
+            document.getElementById('modal').style.display = 'flex';
+            createFallingItems();
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function createFallingItems() {
+            const items = ['🐱', '🍬', '', '✨', '', '🎈', ''];
+            const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const item = document.createElement('div');
+                    item.className = 'falling-item';
+                    item.textContent = items[Math.floor(Math.random() * items.length)];
+                    item.style.left = Math.random() * window.innerWidth + 'px';
+                    item.style.top = '-50px';
+                    item.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    item.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    document.body.appendChild(item);
+                    
+                    setTimeout(() => {
+                        if (item.parentNode) {
+                            item.parentNode.removeChild(item);
+                        }
+                    }, 5000);
+                }, i * 100);
+            }
+        }
+
+        // Закрытие модального окна при клике вне его
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Добавление эффекта блеска к кнопке
+        const secretButton = document.querySelector('.secret-button');
+        setInterval(() => {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * secretButton.offsetWidth + 'px';
+            sparkle.style.top = Math.random() * secretButton.offsetHeight + 'px';
+            secretButton.appendChild(sparkle);
+            
+            setTimeout(() => {
+                if (sparkle.parentNode) {
+                    sparkle.parentNode.removeChild(sparkle);
+                }
+            }, 1000);
+        }, 200);
+    </script>
+</body>
+</html>
